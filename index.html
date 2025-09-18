@@ -1,0 +1,130 @@
+<!--這裡是第八題-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>這裡是第八題</title>
+    <link rel="stylesheet" href="Q8.css">
+</head>
+<body>
+    <h1>這裡是第八題</h1>
+    <label for="answer">請輸入答案</label>
+    <input type="text" id="answer" placeholder="請輸入答案(三個字)">
+    <button onclick="checkAnswer()">確認</button>
+    <script>
+        function checkAnswer() 
+        {
+            try
+            {
+                const answer = document.getElementById('answer').value;
+                var Answer='answer';
+                if (answer === '五鮮級') // 檢查答案是否正確
+                {
+                    alert('恭喜答對了！');
+                    SubmitToGoogleSheets(Answer,answer);
+                } 
+                else 
+                {
+                   SubmitToGoogleSheets(Answer,answer); 
+                   alert('答案錯誤，請重新輸入。');
+                   document.getElementById('answer').value = ''; // 清空輸入框
+                }
+
+            }catch(e)
+            {
+              alert("發生錯誤，請重新輸入");
+            }
+            
+        }
+    </script>
+    <p>以下是提示，請回答問題並按下按鈕(記得把提示記在腦海裡喔~)</p>
+<div class="quiz-box">
+  
+    <label for="Tips1">1.你吃咖哩會拌嗎？</label>
+    <input type="text" id="Tips1" placeholder="請輸入答案">
+    <button onclick="checkTips1()">確認</button>
+   
+    <br>
+    <label for="Tips2">2.你吃火鍋會加芋頭嗎？</label>
+    <input type="text" id="Tips2" placeholder="請輸入答案">
+    <button onclick="checkTips2()">確認</button>
+    <br>
+    <label for="Tips3">3.記得繳系學會費，會長這裡有好康的!</label>
+    <input type="text" id="Tips3" placeholder="請輸入答案">
+    <button onclick="checkTips3()">確認</button>
+    <br>
+</div>
+    <script>
+       
+        function checkTips1() // 檢查提示1的答案
+        {
+            const tips1 = document.getElementById('Tips1').value;
+           
+            var TipsName = 'tips1';
+            if(tips1.trim())//去除前後空格，檢查是否有輸入
+            {
+              
+                alert('提示1：這是間餐廳');
+                
+                SubmitToGoogleSheets(TipsName,tips1);
+            }else 
+            {
+              alert('請輸入答案');
+            }           
+            document.getElementById('Tips1').value = ''; // 清空輸入框
+        }
+        function checkTips2() // 檢查提示2的答案
+        {
+            const tips2 = document.getElementById('Tips2').value;
+            var TipsName = 'tips2';
+            if(tips2.trim())//去除前後空格，檢查是否有輸入
+            {
+              alert('提示2：埔里宵夜選擇之ㄧ');
+              SubmitToGoogleSheets(TipsName,tips2);
+            }else 
+            {
+              alert('請輸入答案');
+            }           
+            document.getElementById('Tips2').value = ''; // 清空輸入框
+        }
+        function checkTips3() // 檢查提示3的答案
+        {
+            const tips3 = document.getElementById('Tips3').value;
+            var TipsName = 'tips3';
+              if(!tips3.trim())//去除前後空格，檢查是否有輸入
+              {
+                // 如果輸入框為空，顯示提示
+                alert('請輸入答案');
+                return;
+              }
+              else
+              {
+                alert('提示3：火鍋店');
+                SubmitToGoogleSheets(TipsName,tips3);   
+                document.getElementById('Tips3').value = ''; // 清空輸入框
+              }      
+        }
+        function SubmitToGoogleSheets(TipsName,tips,sheetName = 'Q8回答')// 提交提示到 Google Sheets
+        {
+          try
+          {
+            let form = new FormData();
+              form.append('sheetName', sheetName);
+              form.append(TipsName, tips);
+
+              fetch('https://script.google.com/macros/s/AKfycbyAvGrFPoupW6FOA-svHkw6iOX7DoD5iTKD7YaBUFjq9Vv1gCwdfGYxwjggTR2qVHgV/exec', {
+                method: 'POST',
+                body: form // 不要加 headers
+              })
+              .then(res => res.json())
+              .then(console.log)
+              .catch(console.error);
+          }catch(e)
+          {
+            alert("發生錯誤，請重新輸入");
+          }
+        }
+    </script>
+</body>
+</html>
